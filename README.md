@@ -1,5 +1,7 @@
 # Felloh Payment SDK for Android
 
+[![CI](https://github.com/felloh-org/android-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/felloh-org/android-sdk/actions/workflows/ci.yml)
+
 Embed Felloh payment forms in your Android application.
 
 ## Installation
