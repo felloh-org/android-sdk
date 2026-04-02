@@ -1,0 +1,93 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'com.felloh.sdk'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 21
+        targetSdk 35
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources true
+            returnDefaultValues true
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.9.1'
+    implementation 'androidx.webkit:webkit:1.12.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'androidx.test:core:1.6.1'
+}
+
+android.publishing {
+    singleVariant('release') {
+        withSourcesJar()
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+
+                groupId = 'com.felloh'
+                artifactId = 'payment-sdk'
+                version = '1.0.0'
+
+                pom {
+                    name = 'Felloh Payment SDK'
+                    description = 'Android SDK for embedding Felloh payment forms'
+                    url = 'https://github.com/felloh-org/android-sdk'
+
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/licenses/MIT'
+                        }
+                    }
+
+                    developers {
+                        developer {
+                            id = 'felloh'
+                            name = 'Felloh'
+                            email = 'developers@felloh.com'
+                        }
+                    }
+
+                    scm {
+                        connection = 'scm:git:git://github.com/felloh-org/android-sdk.git'
+                        developerConnection = 'scm:git:ssh://github.com/felloh-org/android-sdk.git'
+                        url = 'https://github.com/felloh-org/android-sdk'
+                    }
+                }
+            }
+        }
+    }
+}
